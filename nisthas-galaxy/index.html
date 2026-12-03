@@ -249,6 +249,23 @@ body.listing .hud-mid, body.listing .hud-bot { display: none; }
 }
 .tp-enter:hover { filter: brightness(1.12); transform: translateY(-1px); }
 
+/* contact: the site asks people to commission work, so it has to say how */
+.tp-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+.tp-contact {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent); background: none; border: 1px solid var(--accent); text-decoration: none;
+  padding: 14px 24px; cursor: pointer; display: inline-block;
+  transition: background-color .2s, color .2s, transform .2s;
+}
+.tp-contact:hover { background: var(--accent); color: var(--void); transform: translateY(-1px); }
+.hud .ghost.commission { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.hud .ghost.commission:hover { background: var(--accent); color: var(--void); }
+#detail .commission-line { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+#detail .commission-line a { color: var(--accent); }
+#list .contact-block { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 26px; }
+#list .contact-block h2 { font-size: 26px; font-weight: 400; margin: 0 0 8px; }
+#list .contact-block a { color: var(--accent); }
+
 /* a quiet starfield and a little orrery turning behind the words */
 .tp-stars {
   position: fixed; inset: 0; pointer-events: none; opacity: .7;
@@ -327,6 +344,7 @@ body.listing .hud-mid, body.listing .hud-bot { display: none; }
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
       <button class="ghost" id="sound" type="button" aria-pressed="false">sound off</button>
       <button class="ghost" id="toList" type="button" aria-pressed="false">read as a list</button>
+      <a class="ghost commission" href="mailto:Nishthawork05@gmail.com?subject=Commission%20a%20world">commission</a>
     </div>
   </div>
   <div class="hud-mid"></div>
@@ -363,8 +381,11 @@ body.listing .hud-mid, body.listing .hud-bot { display: none; }
       <button class="ghost" data-tier="med" type="button" aria-pressed="true">medium</button>
       <button class="ghost" data-tier="high" type="button">high</button>
     </div>
-    <div><button class="tp-enter" id="enter" type="button">Enter the system <span aria-hidden="true">&rarr;</span></button></div>
-    <p class="lbl" style="color:var(--faint)">better with sound on</p>
+    <div class="tp-actions">
+      <button class="tp-enter" id="enter" type="button">Enter the system <span aria-hidden="true">&rarr;</span></button>
+      <a class="tp-contact" href="mailto:Nishthawork05@gmail.com?subject=Commission%20a%20world">Commission a world</a>
+    </div>
+    <p class="lbl" style="color:var(--faint)">Nishthawork05@gmail.com &middot; better with sound on</p>
   </div>
 </div>
 
@@ -438,6 +459,9 @@ var SYSTEM = [
         '<p>' + p.tagline + '</p>' + (p.url ? '' : '<p class="lbl">live link on request</p>') +
         '</div></article>');
     });
+    html += '<div class="contact-block"><h2>Commission a world</h2>' +
+      '<p>Tell me what you need, a portfolio, an advert, a menu or a magazine, and I will build it from a blank page.</p>' +
+      '<p><a href="mailto:Nishthawork05@gmail.com?subject=Commission%20a%20world">Nishthawork05@gmail.com</a></p></div>';
     el.innerHTML = html;
   })();
 
@@ -528,6 +552,8 @@ var SYSTEM = [
           ? '<a class="launch" href="' + p.url + '">Open the site <span aria-hidden="true">&#8599;</span></a>'
           : '<p class="lbl" style="margin-top:18px">live link on request</p>');
     }
+    detailBody.innerHTML += '<p class="lbl commission-line">Want one like this? '
+      + '<a href="mailto:Nishthawork05@gmail.com?subject=Commission%20a%20world">Commission a world</a></p>';
     detail.classList.add("open");
     document.body.classList.add("detail-open");
   }
